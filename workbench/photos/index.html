@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>我的相册 · 赵雪的工作台</title><link rel="stylesheet" href="/xue-gallery/workbench/font.css"><link rel="stylesheet" href="/xue-gallery/workbench/photos.css"><script type="module" src="/xue-gallery/workbench/photos.js"></script><script src="/xue-gallery/workbench/exhibit.js"></script></head><body class="gallery-open">
+<main id="loginView" class="entry" hidden><form id="photoLogin"><a class="rail-back" href="/xue-gallery/workbench/">← 返回工作台</a><img src="/xue-gallery/workbench/art/flower.webp" alt=""><h1>我的相册</h1><p>输入工作台管理密码，翻开私人相册。</p><label for="password">管理密码</label><input class="album-input" type="password" autocomplete="current-password" required id="password"><button class="album-action">打开相册</button><p role="status" id="loginStatus"></p></form></main><section class="album" id="album" hidden aria-label="图片管理">
+<aside class="album-rail">
+<a class="rail-back" href="/xue-gallery/workbench/">← 返回工作台</a>
+<div class="rail-brand">我的相册</div>
+<nav class="rail-nav" id="railNav" aria-label="相册分类"></nav>
+<div class="rail-foot"><button id="signOut">退出登录</button><br>私人图片库<br>原图保存在工作台。</div>
+</aside>
+<section class="album-main" id="albumMain">
+<header class="album-top">
+<div><h1>图片管理</h1><p id="albumSummary"></p></div>
+<div class="album-tools">
+<input class="album-input" id="searchPhotos" type="search" placeholder="搜索照片名称" aria-label="搜索照片名称">
+<select class="album-select" id="uploadCategory" aria-label="上传到哪个相册"><option value="daily">日常照片</option><option value="fine">精细照片</option><option value="travel">旅行照片</option><option value="hobby">爱好照片</option></select>
+<button class="album-action" id="uploadButton" title="也可以拖入照片">＋ 上传照片</button><input type="file" id="filePicker" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple hidden>
+</div>
+</header>
+<div class="album-status" id="albumStatus" role="status" aria-live="polite"></div><div id="albumShelf" class="album-shelf" aria-label="分类相册"></div>
+<div class="photo-head"><div><h2 id="galleryTitle">全部照片</h2><small id="galleryCount"></small></div>
+<div class="gallery-actions"><button class="album-action secondary" id="batch" aria-pressed="false">批量分类</button><button class="album-action secondary" id="showAll">查看全部</button><select class="album-select" id="sortPhotos" aria-label="排序"><option value="new">最近添加</option><option value="old">最早添加</option><option value="name">按名称</option></select></div>
+</div>
+<div id="batchTools" hidden><button id="selectAll">选择当前结果</button><select id="batchCat" aria-label="批量移入相册"></select><button id="moveSelected" class="album-action">移入相册</button><span id="selectionCount"></span></div><div class="photo-grid" id="photoGrid"></div>
+
+</section>
+</section>
+<dialog class="photo-modal" id="photoModal" aria-label="照片详情">
+<div class="modal-layout">
+<div class="modal-image"><img id="modalPhoto" alt="照片原图"></div>
+<div class="modal-side">
+<header><h3>照片详情</h3><button id="closeModal" class="icon-close" aria-label="关闭预览">×</button></header>
+<div class="modal-navigation"><button class="album-action secondary" id="previousPhoto">‹ 上一张</button><button class="album-action secondary" id="nextPhoto">下一张 ›</button></div>
+<label for="editName">照片名称</label><input class="album-input" id="editName" maxlength="120">
+<label for="editCategory">所属相册</label><select class="album-select" id="editCategory"><option value="daily">日常照片</option><option value="fine">精细照片</option><option value="travel">旅行照片</option><option value="hobby">爱好照片</option></select>
+<p id="photoMeta" class="modal-meta"></p>
+<button class="album-action" id="saveEdit">保存修改</button>
+<button class="album-action secondary" id="setCover">设为分类封面</button><button class="album-action secondary" id="setWall">设为主页墙面照片</button>
+<button class="album-action secondary" id="downloadPhoto">下载原图</button>
+<button class="album-action danger" id="deletePhoto">从相册移除</button>
+</div>
+</div>
+</dialog></body></html>

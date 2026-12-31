@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小小世界 · 我的小岛</title>
+<link rel="stylesheet" href="/xue-gallery/workbench/font.css">
+<link rel="stylesheet" href="/xue-gallery/workbench/bench.css">
+<link rel="stylesheet" href="/xue-gallery/workbench/world.css">
+<script type="importmap">{"imports":{"three":"/xue-gallery/workbench/vendor/three.module.js"}}</script>
+<script type="module" src="/xue-gallery/workbench/world.js"></script>
+<script src="/xue-gallery/workbench/exhibit.js"></script></head>
+<body class="ledger-page world-page">
+<div class="bench-shell" id="layout">
+<main class="island-shell">
+<section id="gate" class="paper">
+<h2>登上小小世界</h2>
+<form id="login"><label>工作台管理密码<input name="password" type="password" autocomplete="current-password" required></label><button>登录</button></form>
+</section>
+<section id="play" hidden>
+<div class="island-stage"><canvas id="island" aria-label="风栖湾三维岛屿，拖动环顾，滚轮缩放"></canvas><p id="mapTip" role="status"></p></div>
+<aside class="island-book" id="islandBook" aria-label="岛务手册" hidden>
+<div class="book-heading"><h1>风栖湾</h1><button type="button" id="closeBook" aria-label="收起岛务手册">收起 ×</button></div>
+<div class="hud-pills"><span id="dayLabel"></span><span id="coinLabel"></span><span id="readyLabel"></span></div>
+<div class="lens"><button id="overviewCam">全岛</button><button id="houseCam">宅地</button><button id="roomCam" hidden>进屋</button><button id="farmCam">农田</button></div>
+<div class="tool-dock" aria-label="农具"><button data-tool="till" aria-pressed="true">开垦</button><button data-tool="plant">播种</button><button data-tool="water">浇水</button><button data-tool="harvest">收获</button><button id="fieldList">田块清单</button></div>
+<nav aria-label="岛务手册分类"><button data-tab="build">家园</button><button data-tab="farm">农事</button><button data-tab="trade">集市</button></nav>
+<section id="buildPage"><h2 id="homeTitle">建造小屋</h2><p id="homeProgress"></p><div id="homeForm"></div><div class="ruled"><h3>林场与采石坡</h3><div id="materialStock"></div><div id="gatherButtons"></div></div></section>
+<section id="farmPage" hidden><h2>农事手帐</h2><h3>种子袋</h3><div id="seedPick"></div><div class="ruled"><h3>田间照料</h3><button id="waterAll">全部浇水</button><button id="harvestAll">收获成熟</button></div><div class="ruled"><h3>种子铺</h3><div id="shopList"></div></div><div class="ruled"><h3>海角鸡舍</h3><div id="coopList"></div></div></section>
+<section id="tradePage" hidden><h2>渡口集市</h2><h3 id="orderTitle"></h3><div id="orderBody"></div><div class="ruled"><h3>农产加工</h3><div id="recipeList"></div></div><div class="ruled"><h3>待售货物</h3><ul id="bagList"></ul><button id="sellAll">全部出售</button></div></section>
+<footer class="book-footer"><button id="openJournal">岛上手记</button><button id="nextDay">休息到明天 ☾</button><button id="logout" hidden>退出登录</button></footer><p id="hint">拖动环顾海湾。点击田块耕作，点击宅地查看家园。</p></aside></section>
+<p id="notice" role="status"></p>
+</main>
+</div>
+<dialog id="fieldsDialog"><div class="ledger-bar"><h2>田块清单</h2><button id="closeFields">关闭</button></div><p id="fieldTool"></p><div id="plotList"></div><p id="fieldNotice" role="status"></p></dialog>
+<dialog id="journal">
+<div class="ledger-bar"><h2>岛上手记</h2><button type="button" id="closeJournal" aria-label="关闭">×</button></div>
+<form id="journalForm">
+<label>标题<input name="title" required maxlength="500"></label>
+<label>日期<input name="date" type="date" required></label>
+<label>收录到<select name="kind"><option>生活片段</option><option>灵感</option><option>宠物日记</option></select></label>
+<label class="wide">正文<textarea name="note"></textarea></label>
+<button type="submit">记下</button>
+</form>
+<div id="journalRows"></div>
+</dialog>
+</body>
+</html>

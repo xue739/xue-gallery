@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>资产管理 · 私人工作台</title>
+<link rel="stylesheet" href="/xue-gallery/workbench/font.css"><link rel="stylesheet" href="/xue-gallery/workbench/bench.css">
+<link rel="stylesheet" href="/xue-gallery/workbench/three-rooms.css"><link rel="stylesheet" href="/xue-gallery/workbench/library.css">
+<script type="module" src="/xue-gallery/workbench/library.js"></script>
+<script src="/xue-gallery/workbench/exhibit.js"></script></head>
+<body class="ledger-page asset-room">
+<main id="gate" class="vellum" hidden>
+  <a href="/xue-gallery/workbench/">← 返回工作台</a><h1>资产管理</h1>
+  <form id="login"><label for="password">管理密码</label><input id="password" type="password" autocomplete="current-password" required><button>打开素材柜</button></form>
+  <p id="loginMessage" role="status"></p>
+</main>
+<div id="cabinet" class="bench-shell library" hidden>
+  <aside class="bench-rail"><a class="bench-brand" href="/xue-gallery/workbench/">工作台</a><h2>素材目录</h2><nav id="tree" aria-label="素材文件夹"></nav></aside>
+  <main class="room-main">
+    <header class="room-mast"><a href="/xue-gallery/workbench/">← 工作台</a><h1>资产管理</h1><button id="logout" hidden>退出登录</button></header>
+    <div class="cabinet-top"><nav id="crumbs" aria-label="当前位置"></nav><span id="stats"></span></div>
+    <div id="folders" aria-label="子文件夹"></div>
+    <section class="vellum collection" aria-labelledby="heading">
+      <header class="collection-head"><div><h2 id="heading">全部素材</h2><small id="count" role="status"></small></div>
+      <div class="room-bar"><input id="find" type="search" placeholder="搜索名称或分类" aria-label="搜索名称或分类">
+      <select id="kind" aria-label="素材类型"><option value="all">全部类型</option><option value="image">图片</option><option value="paired">附提示词的图片</option><option value="text">提示词文件</option></select>
+      <button id="refresh">刷新目录</button></div></header>
+      <div id="items"></div><button id="more" hidden>查看更多素材</button>
+    </section>
+  </main>
+</div>
+<dialog id="viewer" aria-labelledby="title">
+  <div class="view-head"><div><small id="location"></small><h2 id="title"></h2></div><button id="close">关闭</button></div>
+  <div class="view-content"><img id="original" alt="" hidden><pre id="note" hidden></pre><aside id="imageNotes" hidden></aside></div>
+  <div class="view-actions"><button id="prev">上一件</button><button id="next">下一件</button><a id="download" download>下载原件</a></div>
+</dialog>
+</body></html>

@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>私人工作台</title><link rel="stylesheet" href="/xue-gallery/workbench/font.css"><link rel="stylesheet" href="/xue-gallery/workbench/bench.css"><script type="module" src="/xue-gallery/workbench/desk.js"></script><script src="/xue-gallery/workbench/exhibit.js"></script></head>
+<body class="ledger-page"><div class="bench-shell" id="layout"><main class="ledger">
+<div class="ledger-top"><a href="/xue-gallery/workbench/">← 工作台总览</a><button id="logout" hidden>退出登录</button></div>
+<h1 id="heading"></h1><nav id="related" aria-label="相关入口"></nav>
+<section class="paper">
+<div id="gate" hidden><h2>翻开私人记录</h2><form id="login"><label>工作台管理密码<input name="password" type="password" autocomplete="current-password" required></label><button>登录</button></form></div>
+<section id="content" hidden>
+<div class="ledger-bar"><h2 id="subtitle"></h2><button id="create"></button></div>
+<nav id="tabs" hidden aria-label="本页分类"></nav>
+<div id="stats" class="stat-row" hidden></div>
+<form id="quick" class="quick-form" hidden></form>
+<div id="filters"><label>查找记录<input type="search" id="search" placeholder="名称或内容"></label></div>
+<div id="calendar"></div>
+<p id="summary" aria-live="polite"></p>
+<div id="learnBoard" hidden></div>
+<div id="rows"></div>
+<section id="dailyQuote" hidden><strong>每日一句</strong><input id="quoteText" maxlength="200" placeholder="写下今天想记住的一句"></section>
+</section>
+<p id="notice" role="status"></p></section></main></div>
+<dialog id="editor"><form id="entryForm"><div class="ledger-bar"><h2 id="formTitle"></h2><button type="button" id="close" aria-label="关闭">×</button></div><div id="fields"></div><p id="formError" role="status"></p><button type="submit">保存记录</button></form></dialog>
+</body></html>
